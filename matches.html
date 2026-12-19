@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matches & Results — TEC x RHK</title>
+<meta name="description" content="TEC x RHK daily unofficial tournament updates and official results — Fluxion Force, NitroKnight, KSA, FFBPL Season 5.">
+<meta property="og:title" content="Daily Matches & Tournaments — TEC x RHK">
+<meta property="og:description" content="TEC x RHK daily unofficial tournament updates and official results — Fluxion Force, NitroKnight, KSA, FFBPL Season 5.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04120b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300632a'/%3E%3Ccircle cx='50' cy='42' r='24' fill='%23f42a41'/%3E%3Ctext x='50' y='90' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'%3ETOP1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<header><nav class="nav" aria-label="Main">
+<a class="brand" href="index.html"><img data-asset="logo" alt="TEC x RHK logo"><span>TECXRHK<small>FREE FIRE ESPORTS</small></span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html" class="active" aria-current="page">Matches</a><a href="news.html">News</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></div></nav></header>
+<main>
+<section class="page-hero"><div class="wrap reveal in">
+<h1>Matches &amp; Results</h1>
+</div></section>
+
+<section class="matches-sec"><div class="wrap reveal">
+<div class="tabs" role="tablist" aria-label="Tournament type">
+<button role="tab" aria-selected="true" class="tab on" data-tab="all">All <span class="count" id="cAll"></span></button>
+<button role="tab" aria-selected="false" class="tab" data-tab="Unofficial">⚔️ Unofficial Results <span class="count" id="cUnofficial"></span></button>
+<button role="tab" aria-selected="false" class="tab" data-tab="Official">🏆 Official Results <span class="count" id="cOfficial"></span></button>
+</div>
+<div class="match-tools">
+<label class="search-box"><span aria-hidden="true">🔎</span><input id="matchSearch" type="search" placeholder="Tournament, channel বা result খুঁজো…" aria-label="Search matches"></label>
+<label class="select-box"><span>Channel</span><select id="channelFilter" aria-label="Filter by channel"><option value="">সব channel</option></select></label>
+<button class="btn ghost small" id="sharePage" type="button">Share page ↗</button>
+</div>
+<div id="resultSummary" class="result-summary" aria-live="polite"></div>
+<div id="dailyList"></div>
+<div id="emptyState" class="empty-state" hidden><b>কিছু পাওয়া যায়নি</b><p>Search বা channel filter বদলে আবার try করো।</p><button class="btn primary small" id="resetFilters" type="button">Reset filters</button></div>
+<p class="fine-note">📌 সততা note: যেখানে placement/points verified না, সেখানে “Played / Finalist” লেখা আছে — অনুমান করে result বানানো হয় না। আজকের match জানতে <b>TEC AGENT</b>-কে জিজ্ঞেস করো।</p>
+</div></section>
+</main>
+<footer>
+<img data-asset="logo" alt="TEC x RHK logo">
+<div style="font-family:Orbitron;font-weight:900;font-size:20px">TEC X RHK</div>
+<p>We Believe in Domination • Titan Esports Club x Red Hawks • Free Fire Esports • Bangladesh 🇧🇩</p>
+<nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></nav>
+<div class="social" id="footerSocial" aria-label="Official social channels"></div>
+<p style="margin-top:14px">© <span id="year"></span> TEC x RHK. Results verified from Liquipedia, official team site &amp; tournament records.</p>
+</footer>
+<button id="top" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+<script src="assets.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+const A=window.BT1_ASSETS,D=window.BT1_DATA;
+document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
+const $=id=>document.getElementById(id);
+const unofficial=D.daily.filter(m=>m.type==="Unofficial"),official=D.daily.filter(m=>m.type==="Official");
+$("cAll").textContent=D.daily.length;$("cUnofficial").textContent=unofficial.length;
+$("cOfficial").textContent=official.length;
+[...new Set(D.daily.map(m=>m.channel))].sort().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("channelFilter").appendChild(o)});
+let tab=new URLSearchParams(location.search).get("tab")||"all";
+if(!["all","Unofficial","Official"].includes(tab))tab="all";
+function dhakaToday(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+function groupLabel(iso){if(!iso)return"Earlier";const t=dhakaToday();
+const y=new Date(t+"T12:00:00");y.setDate(y.getDate()-1);const ys=y.toISOString().slice(0,10);
+if(iso===t)return"🔴 Today — আজকের update";if(iso===ys)return"Yesterday — গতকাল";
+return new Date(iso+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}
+function render(){
+ document.querySelectorAll(".tab").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+ const q=$("matchSearch").value.trim().toLowerCase(),ch=$("channelFilter").value;
+ let list=D.daily.filter(m=>(tab==="all"||m.type===tab)&&(!ch||m.channel===ch)&&(!q||JSON.stringify(m).toLowerCase().includes(q)));
+ const champs=list.filter(m=>/champion|#1/i.test(m.result)).length;
+ const pts=list.reduce((a,m)=>a+(m.points||0),0),boo=list.reduce((a,m)=>a+(m.booyahs||0),0);
+ $("resultSummary").innerHTML=list.length?`<b>${list.length}টি ${tab==="all"?"match":tab+" result"}</b> দেখানো হচ্ছে${champs?` • 🏆 ${champs}টি champion / #1 finish`:""}${pts?` • মোট verified ${pts} points`:""}${boo?` • 🔥 ${boo} Booyahs`:""}`:"";
+ let html="",last="";
+ list.forEach(m=>{const g=groupLabel(m.iso);if(g!==last){html+=`<h2 class="date-group">${g}</h2>`;last=g}html+=BT1.matchCard(m)});
+ $("dailyList").innerHTML=html;$("emptyState").hidden=list.length>0;
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+$("matchSearch").addEventListener("input",render);$("channelFilter").addEventListener("change",render);
+$("resetFilters").onclick=()=>{$("matchSearch").value="";$("channelFilter").value="";tab="all";render()};
+$("sharePage").onclick=async()=>{const d={title:document.title,text:"TEC x RHK — daily unofficial & official tournament results",url:location.href};
+try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.text+" "+d.url);bt1Toast("✅ Page link copy হয়ে গেছে!")}}catch(_){}};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fan Quiz — TEC x RHK</title>
+<meta name="description" content="TECXRHK Fan Quiz — 10 verified questions about TEC x RHK, leaderboard and share your score.">
+<meta property="og:title" content="Fan Quiz — TEC x RHK">
+<meta property="og:description" content="TECXRHK Fan Quiz — 10 verified questions about TEC x RHK, leaderboard and share your score.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04120b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300632a'/%3E%3Ccircle cx='50' cy='42' r='24' fill='%23f42a41'/%3E%3Ctext x='50' y='90' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'%3ETOP1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<header><nav class="nav" aria-label="Main">
+<a class="brand" href="index.html"><img data-asset="logo" alt="TEC x RHK logo"><span>TECXRHK<small>FREE FIRE ESPORTS</small></span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></div></nav></header>
+<main>
+<section class="page-hero"><div class="wrap reveal in">
+<div class="sec-kicker">🧠 FAN QUIZ</div><h1>TECXRHK Fan Quiz</h1><p class="lead" id="quizLead">১০টা প্রশ্ন, সব verified তথ্য থেকে। দেখি তুমি কত বড় TECXRHK fan!</p>
+</div></section>
+<section><div class="wrap reveal">
+<div class="quiz-card" id="quizCard"></div>
+<div class="lb"><div class="sec-kicker">🏆 LEADERBOARD</div><h2 style="font-size:clamp(24px,5vw,36px)">Top Fans</h2><div id="lbList"></div>
+<p class="fine-note" id="lbNote">Leaderboard তোমার নিজের device-এ save থাকে (localStorage) — server leaderboard নয়।</p></div>
+</div></section>
+</main>
+<footer>
+<img data-asset="logo" alt="TEC x RHK logo">
+<div style="font-family:Orbitron;font-weight:900;font-size:20px">TEC X RHK</div>
+<p>We Believe in Domination • Titan Esports Club x Red Hawks • Free Fire Esports • Bangladesh 🇧🇩</p>
+<nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></nav>
+<div class="social" id="footerSocial" aria-label="Official social channels"></div>
+<p style="margin-top:14px">© <span id="year"></span> TEC x RHK. Results verified from Liquipedia, official team site &amp; tournament records.</p>
+</footer>
+<button id="top" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+<script src="assets.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+const A=window.BT1_ASSETS,D=window.BT1_DATA;
+document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
+const en=BT1.lang==="en";
+if(en){document.getElementById("quizLead").textContent="10 questions, all from verified facts. Let's see how big a TECXRHK fan you are!";
+document.getElementById("lbNote").textContent="The leaderboard is saved on your own device (localStorage) — it is not a server leaderboard.";}
+const Q=[
+{bn:"TEC x RHK-এর আগের নাম কি ছিল?",en:"What was TEC x RHK formerly known as?",o:["Red Hawks","Bangladesh Top 1","A1 Esports","Jawbreakers"],a:0},
+{bn:"Team-এর slogan কোনটা?",en:"What is the team slogan?",o:["We Believe in Domination","Remember the name","Play Hard Go Home","Top or Nothing"],a:0},
+{bn:"Squad-এর captain কে?",en:"Who is the squad captain?",o:["Kuttush","Blade","Rahat","Kaafi"],a:1},
+{bn:"Red Hawks roster কবে Titan Esports Club-এ যোগ দেয়?",en:"When did the Red Hawks roster join Titan Esports Club?",o:["27 April 2026","12 February 2023","1 January 2025","19 November 2026"],a:0},
+{bn:"FFWS Bangladesh 2025-এ RedHawks-এর result কি ছিল?",en:"What was RedHawks' FFWS Bangladesh 2025 result?",o:["Champion","#5","#11","Runners-up"],a:0},
+{bn:"FFWS Global Finals 2025 কোথায় হয়েছিল?",en:"Where was FFWS Global Finals 2025 held?",o:["Jakarta","Paris","Dhaka","Bangkok"],a:0},
+{bn:"FFWS BD Spring 2026-এ TEC কত points নিয়ে runners-up হয়?",en:"How many points did TEC score as FFWS BD Spring 2026 runners-up?",o:["168 points","89 points","105 points","130 points"],a:0},
+{bn:"Esports World Cup 2026 কোথায় হয়েছিল?",en:"Where was Esports World Cup 2026 held?",o:["Paris","Jakarta","Riyadh","Seoul"],a:0},
+{bn:"Squad-এর sniper কে (2026 roster)?",en:"Who is the 2026 roster sniper?",o:["Rahat","Nejad","Kaafi","Kuttush"],a:0},
+{bn:"XTE Invitational League 2026-এ MVP কে ছিলেন?",en:"Who was MVP of XTE Invitational League 2026?",o:["Blade","Kuttush","Nejad","Flicker"],a:0},
+];
+let idx=0,score=0,answered=false;
+const card=document.getElementById("quizCard");
+function renderQ(){
+ answered=false;const q=Q[idx];
+ card.innerHTML=`<div class="sec-kicker">${en?"QUESTION":"প্রশ্ন"} ${idx+1} / ${Q.length} • ${en?"Score":"Score"}: ${score}</div>
+ <div class="quiz-prog"><i style="width:${idx/Q.length*100}%"></i></div>
+ <div class="quiz-q">${en?q.en:q.bn}</div>
+ <div class="quiz-opts">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${"ABCD"[i]}. ${o}</button>`).join("")}</div>
+ <p id="quizFb" style="margin-top:18px;font-weight:800" aria-live="polite"></p>`;
+ card.querySelectorAll(".quiz-opts button").forEach(b=>b.onclick=()=>{
+   if(answered)return;answered=true;const i=+b.dataset.i,ok=i===q.a;if(ok)score++;
+   card.querySelectorAll(".quiz-opts button").forEach(x=>{x.disabled=true;
+     if(+x.dataset.i===q.a)x.classList.add("correct");else if(x===b)x.classList.add("wrong")});
+   document.getElementById("quizFb").textContent=ok?(en?"✅ Correct! We Believe in Domination!":"✅ ঠিক উত্তর! We Believe in Domination!"):(en?"❌ Wrong — correct answer highlighted.":"❌ ভুল — ঠিক উত্তরটা highlight করা আছে।");
+   setTimeout(()=>{idx++;idx<Q.length?renderQ():renderResult()},1400);
+ });
+}
+function scores(){try{return JSON.parse(localStorage.getItem("bt1_quiz_scores")||"[]")}catch(_){return[]}}
+function renderLb(){
+ const s=scores().sort((a,b)=>b.score-a.score).slice(0,10);
+ document.getElementById("lbList").innerHTML=s.length?s.map((x,i)=>`<div class="lb-row"><span class="rank">#${i+1}</span><span class="nm">${x.name.replace(/</g,"&lt;")}</span><span class="sc">${x.score}/${Q.length}</span></div>`).join("")
+ :`<p style="color:var(--muted)">${en?"No scores yet — play the quiz and be the first Top Fan!":"এখনো কোনো score নেই — quiz খেলে প্রথম Top Fan হও!"}</p>`;
+}
+function renderResult(){
+ const msg=score===10?(en?"👑 Perfect! You are a true TOP 1 fan!":"👑 Perfect! তুমি সত্যিকারের TOP 1 fan!")
+ :score>=7?(en?"🔥 Great! We Believe in Domination!":"🔥 দারুণ! We Believe in Domination!")
+ :score>=4?(en?"💚 Good try — keep supporting TECXRHK!":"💚 ভালো চেষ্টা — TECXRHK-কে support করে যাও!")
+ :(en?"💪 Keep watching matches, you will learn fast!":"💪 Match দেখতে থাকো, শিখে যাবা!");
+ card.innerHTML=`<div class="sec-kicker">${en?"RESULT":"ফলাফল"}</div>
+ <div class="quiz-prog"><i style="width:100%"></i></div>
+ <div class="quiz-q">${en?"Your score":"তোমার score"}: ${score} / ${Q.length}</div><p style="font-size:19px">${msg}</p>
+ <div class="name-row"><input id="quizName" maxlength="40" placeholder="${en?"Your name for leaderboard":"Leaderboard-এর জন্য তোমার নাম"}" aria-label="Your name">
+ <button class="btn primary" id="saveScore" type="button">${en?"Save Score":"Score Save করো"} 🏆</button></div>
+ <div class="hero-btns"><button class="btn ghost" id="shareScore" type="button">${en?"Share Score":"Score Share করো"} ↗</button>
+ <button class="btn ghost" id="again" type="button">${en?"Play Again":"আবার খেলো"} ↻</button>
+ <a class="btn ghost" href="fanzone.html">Fan Zone →</a></div>`;
+ document.getElementById("saveScore").onclick=()=>{
+   const name=document.getElementById("quizName").value.trim()||"TECXRHK Fan";
+   const s=scores();s.push({name,score,at:Date.now()});
+   localStorage.setItem("bt1_quiz_scores",JSON.stringify(s.slice(-50)));renderLb();
+   bt1Toast(en?"🏆 Score saved to leaderboard!":"🏆 Score leaderboard-এ save হয়েছে!");};
+ document.getElementById("shareScore").onclick=async()=>{
+   const text=(en?`I scored ${score}/${Q.length} on the TECXRHK Fan Quiz! We Believe in Domination 🇧🇩`:`TECXRHK Fan Quiz-এ আমার score ${score}/${Q.length}! We Believe in Domination 🇧🇩`);
+   try{if(navigator.share)await navigator.share({title:"TECXRHK Fan Quiz",text,url:location.href});
+   else{await navigator.clipboard.writeText(text+" "+location.href);bt1Toast("✅ Score copy হয়ে গেছে!")}}catch(_){}};
+ document.getElementById("again").onclick=()=>{idx=0;score=0;renderQ()};
+}
+renderQ();renderLb();
+</script>
+</body>
+</html>

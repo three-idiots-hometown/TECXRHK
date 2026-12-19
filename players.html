@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Players & Roster — TEC x RHK</title>
+<meta name="description" content="TEC x RHK roster: Blade, Kaafi, Kuttush, Nejad, Rahat — full profiles.">
+<meta property="og:title" content="Players & Roster — TEC x RHK">
+<meta property="og:description" content="TEC x RHK roster: Blade, Kaafi, Kuttush, Nejad, Rahat — full profiles.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04120b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300632a'/%3E%3Ccircle cx='50' cy='42' r='24' fill='%23f42a41'/%3E%3Ctext x='50' y='90' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'%3ETOP1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<header><nav class="nav" aria-label="Main">
+<a class="brand" href="index.html"><img data-asset="logo" alt="TEC x RHK logo"><span>TECXRHK<small>FREE FIRE ESPORTS</small></span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="links" id="links"><a href="index.html">Home</a><a href="players.html" class="active" aria-current="page">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></div></nav></header>
+<main>
+<section class="page-hero"><div class="wrap reveal in">
+<div class="sec-kicker">THE SQUAD</div><h1>Players &amp; Roster</h1><p class="lead">Owner Titan Esports Club, current starting five, substitute আর former legends — কার্ডে ক্লিক করলেই আলাদা page-এ full profile, সব তথ্যসহ।</p>
+</div></section>
+<section><div class="wrap reveal">
+<div class="sec-kicker">👑 TEAM OWNER</div><h2>Owner</h2>
+<div class="grid" id="ownerGrid" style="margin-bottom:44px"></div>
+<div class="sec-kicker">TEAM ROSTER</div><h2>All Players</h2>
+<div class="filters" role="group" aria-label="Roster filter">
+<button class="on" data-filter="all">All Players</button>
+<button data-filter="current">Current Squad</button>
+<button data-filter="former">Substitute / Former</button>
+</div>
+<div class="grid" id="rosterGrid"></div>
+</div></section>
+
+</main>
+<footer>
+<img data-asset="logo" alt="TEC x RHK logo">
+<div style="font-family:Orbitron;font-weight:900;font-size:20px">TEC X RHK</div>
+<p>We Believe in Domination • Titan Esports Club x Red Hawks • Free Fire Esports • Bangladesh 🇧🇩</p>
+<nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></nav>
+<div class="social" id="footerSocial" aria-label="Official social channels"></div>
+<p style="margin-top:14px">© <span id="year"></span> TEC x RHK. Results verified from Liquipedia, official team site &amp; tournament records.</p>
+</footer>
+<button id="top" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+<script src="assets.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+const A=window.BT1_ASSETS,D=window.BT1_DATA;
+document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
+
+document.getElementById("ownerGrid").innerHTML=BT1.playerCard(D.owner);
+const grid=document.getElementById("rosterGrid");
+function renderRoster(f="all"){grid.innerHTML=D.players.filter(p=>f==="all"||p.type===f).map(BT1.playerCard).join("");BT1.bindTilt()}
+renderRoster();BT1.bindTilt();
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");renderRoster(b.dataset.filter)});
+
+</script>
+</body>
+</html>

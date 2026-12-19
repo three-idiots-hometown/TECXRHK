@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player Compare — TEC x RHK</title>
+<meta name="description" content="Compare TEC x RHK players side by side — Blade, Kaafi, Kuttush, Nejad, Rahat.">
+<meta property="og:title" content="Player Compare — TEC x RHK">
+<meta property="og:description" content="Compare TEC x RHK players side by side — Blade, Kaafi, Kuttush, Nejad, Rahat.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#04120b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300632a'/%3E%3Ccircle cx='50' cy='42' r='24' fill='%23f42a41'/%3E%3Ctext x='50' y='90' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'%3ETOP1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<header><nav class="nav" aria-label="Main">
+<a class="brand" href="index.html"><img data-asset="logo" alt="TEC x RHK logo"><span>TECXRHK<small>FREE FIRE ESPORTS</small></span></a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></div></nav></header>
+<main>
+<section class="page-hero"><div class="wrap reveal in">
+<div class="sec-kicker">⚔️ PLAYER COMPARE</div><h1>Player Compare</h1><p class="lead" id="cmpLead">দুইজন player বেছে নাও — photo, role, facts, achievements আর socials পাশাপাশি compare করো।</p>
+</div></section>
+<section><div class="wrap reveal">
+<div class="vs-grid">
+<div><label for="selA"><b>Player 1</b></label><select class="cmp-select" id="selA" aria-label="Select first player"></select><div id="cardA"></div></div>
+<div class="vs-badge" aria-hidden="true">VS</div>
+<div><label for="selB"><b>Player 2</b></label><select class="cmp-select" id="selB" aria-label="Select second player"></select><div id="cardB"></div></div>
+</div>
+<p style="margin-top:28px;text-align:center"><a class="btn ghost" href="players.html">← Full Roster</a> <a class="btn primary" href="quiz.html">🧠 Fan Quiz খেলো</a></p>
+</div></section>
+</main>
+<footer>
+<img data-asset="logo" alt="TEC x RHK logo">
+<div style="font-family:Orbitron;font-weight:900;font-size:20px">TEC X RHK</div>
+<p>We Believe in Domination • Titan Esports Club x Red Hawks • Free Fire Esports • Bangladesh 🇧🇩</p>
+<nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></nav>
+<div class="social" id="footerSocial" aria-label="Official social channels"></div>
+<p style="margin-top:14px">© <span id="year"></span> TEC x RHK. Results verified from Liquipedia, official team site &amp; tournament records.</p>
+</footer>
+<button id="top" aria-label="Back to top">↑</button>
+<div class="toast" id="toast"></div>
+<script src="assets.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+const A=window.BT1_ASSETS,D=window.BT1_DATA;
+document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
+const L=BT1.lang,en=L==="en";
+if(en)document.getElementById("cmpLead").textContent="Pick any two players — compare photo, role, facts, achievements and socials side by side.";
+const members=[D.owner,...D.players];
+const selA=document.getElementById("selA"),selB=document.getElementById("selB");
+[selA,selB].forEach(s=>s.innerHTML=members.map(m=>`<option value="${m.id}">${m.name} — ${m.role}</option>`).join(""));
+const q=new URLSearchParams(location.search);
+selA.value=members.some(m=>m.id===q.get("a"))?q.get("a"):"blade";
+selB.value=members.some(m=>m.id===q.get("b"))?q.get("b"):"kuttush";
+function card(m){
+ const facts=m.facts.map(f=>`<div><small>${f[0]}</small><b>${f[1]}</b></div>`).join("");
+ const ach=m.achievements.map(a=>`<li><b>${a[0]}</b> — ${a[1]}</li>`).join("");
+ return `<article class="cmp-card">${BT1.memberImg(m,"ph")}<div class="cmp-body">
+ <span class="role ${m.id==="owner"?"owner":m.type==="former"?"former":""}">${m.role}</span>
+ <h3>${m.name}</h3><p style="color:var(--muted)">${m.real}${m.tag?" • "+m.tag:""}</p>
+ <div class="cmp-facts">${facts}</div>
+ <h4>🏆 ${en?"Achievements":"Achievements"} (${m.achievements.length})</h4><ul class="cmp-ach">${ach}</ul>
+ <div class="social">${m.social.length?BT1.socialBtns(m.social):`<span style="color:var(--muted)">${en?"Official social links coming soon":"Official social link শীঘ্রই আসছে"}</span>`}</div>
+ <p style="margin-top:18px"><a class="btn primary" href="player.html?id=${m.id}">${en?"View Profile":"View Profile"} →</a></p>
+ </div></article>`;
+}
+function render(){
+ const a=members.find(m=>m.id===selA.value),b=members.find(m=>m.id===selB.value);
+ document.getElementById("cardA").innerHTML=card(a);
+ document.getElementById("cardB").innerHTML=card(b);
+ history.replaceState(null,"","compare.html?a="+a.id+"&b="+b.id);
+}
+selA.onchange=render;selB.onchange=render;render();
+</script>
+</body>
+</html>
