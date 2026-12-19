@@ -417,3 +417,28 @@ html[data-theme="light"] .hero h1 .g{background:linear-gradient(90deg,#007a33,#0
 .da-form #daMic.listening{background:var(--red);color:#fff;animation:daPulse 1s infinite}
 .da-form input{min-width:0}
 .da-action-btn{display:inline-block;margin-top:8px;background:var(--green);color:#02130a!important;font-weight:900;padding:9px 16px;border-radius:999px}
+
+/* TECXRHK DISTINCT REDESIGN 2026-12-20: ivory paper, charcoal ink, crimson diagonal hawk-wing. Not BD Top1 dark-green. */
+:root{--bg:#f6efe3;--bg2:#eadfc9;--card:#fffaf0;--line:#d8c7a3;--green:#c8102e;--green2:#8f0a20;--red:#c8102e;--gold:#b8860b;--text:#1c1710;--muted:#6b5d49;--radius:4px}
+html[data-theme="light"]{--bg:#f6efe3;--bg2:#eadfc9;--card:#fffaf0;--line:#d8c7a3;--green:#c8102e;--text:#1c1710;--muted:#6b5d49}
+body{background:repeating-linear-gradient(-45deg,#f6efe3 0 46px,#f1e7d3 46px 47px);color:var(--text)}
+header{background:rgba(255,250,240,.96);border-bottom:4px solid #c8102e}
+.brand{color:#1c1710}.brand img{border-radius:50%;border:3px solid #c8102e}
+.links a{color:#4a3f2d;border-radius:2px;transform:skewX(-8deg)}
+.links a:hover,.links a.active{background:#c8102e;color:#fff}
+.hero,.page-hero{background:linear-gradient(115deg,#fffaf0 0 58%,#c8102e 58.2% 72%,#1c1710 72.2%);color:#1c1710}
+.hero h1{color:#1c1710;text-transform:uppercase;letter-spacing:-1px}
+.hero h1 .g{background:none;-webkit-background-clip:initial;color:#c8102e;animation:none}
+.hero h1 .r{color:#1c1710;text-shadow:none}
+.hero p,.slogan{color:#4a3f2d}
+.hero-logo img{border-radius:50%;border:6px solid #1c1710;box-shadow:18px 18px 0 #c8102e}
+.hero-logo::after{content:"🦅 RED HAWKS LEGACY";background:#1c1710;color:#f6efe3;border-radius:2px}
+.card,.player,.cta-card,.stat,.match,.ach-card,.fact,.channel,.tl-item,.quiz-card,.cmp-card{background:#fffaf0!important;color:#1c1710;border:2px solid #1c1710;border-radius:4px;box-shadow:8px 8px 0 #d8c7a3}
+.btn{border-radius:2px;transform:skewX(-8deg)}
+.btn.primary{background:#c8102e;color:#fff;border:2px solid #1c1710}
+.btn.ghost{background:#fffaf0;color:#1c1710;border:2px solid #1c1710}
+h2{color:#1c1710}.sec-kicker{color:#c8102e}
+section{border-top:2px dashed #d8c7a3}
+footer{background:#1c1710;color:#f6efe3}
+.ticker{background:#c8102e;color:#fff}
+.player img,.gal img{filter:saturate(1.08) contrast(1.04)}
