@@ -1,64 +1,14 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gallery — TEC x RHK</title>
-<meta name="description" content="TEC x RHK gallery — team logo, Titan Esports Club character, and squad photos.">
-<meta property="og:title" content="Gallery — TEC x RHK">
-<meta property="og:description" content="TEC x RHK gallery — team logo, Titan Esports Club character, and squad photos.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#04120b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300632a'/%3E%3Ccircle cx='50' cy='42' r='24' fill='%23f42a41'/%3E%3Ctext x='50' y='90' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'%3ETOP1%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="common.css">
-</head>
-<body>
-<header><nav class="nav" aria-label="Main">
-<a class="brand" href="index.html"><img data-asset="logo" alt="TEC x RHK logo"><span>TECXRHK<small>FREE FIRE ESPORTS</small></span></a>
-<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
-<div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="achievements.html">Achievements</a><a href="gallery.html" class="active" aria-current="page">Gallery</a><a href="fanzone.html">Fan Zone</a></div></nav></header>
-<main>
-<section class="page-hero"><div class="wrap reveal in">
-<div class="sec-kicker">MEDIA</div><h1>Gallery</h1><p class="lead">Owner ও squad-এর আসল ছবি — ক্লিক করলে বড় করে দেখা যাবে। প্রতিটা ছবি থেকে 1080×1920 phone wallpaper-ও download করা যাবে 📱</p>
-</div></section>
-<section><div class="wrap reveal">
-<div class="gal" id="galleryGrid"></div>
-</div></section>
-<div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-<button class="close" data-close aria-label="Close">✕</button><img id="lbImg" data-asset="logo" alt="Photo large view">
-</div>
-
-</main>
-<footer>
-<img data-asset="logo" alt="TEC x RHK logo">
-<div style="font-family:Orbitron;font-weight:900;font-size:20px">TEC X RHK</div>
-<p>We Believe in Domination • Titan Esports Club x Red Hawks • Free Fire Esports • Bangladesh 🇧🇩</p>
-<nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></nav>
-<div class="social" id="footerSocial" aria-label="Official social channels"></div>
-<p style="margin-top:14px">© <span id="year"></span> TEC x RHK. Results verified from Liquipedia, official team site &amp; tournament records.</p>
-</footer>
-<button id="top" aria-label="Back to top">↑</button>
-<div class="toast" id="toast"></div>
-<script src="assets.js"></script>
-<script src="data.js"></script>
-<script src="common.js"></script>
-<script>
-const A=window.BT1_ASSETS,D=window.BT1_DATA;
-document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
-
-const galItems=[["logo","TEC x RHK Team Logo",false],["raad","Titan Esports Club — Organization",false],["hero","TEC x RHK Team Banner",false],...D.players.map(p=>[p.id,p.name,false])];
-document.getElementById("galleryGrid").innerHTML=galItems.map(g=>`<figure class="${g[2]?"white":""}" data-id="${g[0]}" tabindex="0" role="button" aria-label="${g[1]} বড় করে দেখো"><img src="${A[g[0]]}" alt="${g[1]}"><button type="button" class="wp-btn" data-wp="${g[0]}" data-label="${g[1]}" aria-label="${g[1]} wallpaper download">📱 Wallpaper</button><figcaption>${g[1]}</figcaption></figure>`).join("");
-document.querySelectorAll("[data-wp]").forEach(b=>b.onclick=e=>{e.stopPropagation();BT1.downloadWallpaper(b.dataset.wp,b.dataset.label)});
-const lb=document.getElementById("lightbox");
-function openLb(id){document.getElementById("lbImg").src=A[id];lb.classList.add("open")}
-document.querySelectorAll(".gal figure").forEach(f=>{f.onclick=()=>openLb(f.dataset.id);
-f.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb(f.dataset.id)}}});
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("open"));
-lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("open")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("open")});
-
-</script>
-</body>
-</html>
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery — TECXRHK</title><meta name="description" content="TECXRHK — Titan Esports Club x Red Hawks official fan home. We Believe in Domination."><meta name="theme-color" content="#141210">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css"></head><body data-page="gallery">
+<aside class="rail"><div class="crest"><img data-asset="logo" alt="TEC crest"><b>TECXRHK</b><span>HAWKS NEVER LAND</span></div><nav><a data-p="index" href="index.html"><i>01</i>Home</a><a data-p="players" href="players.html"><i>02</i>Squad</a><a data-p="matches" href="matches.html"><i>03</i>Matches</a><a data-p="news" href="news.html"><i>04</i>News</a><a data-p="achievements" href="achievements.html"><i>05</i>Trophies</a><a data-p="gallery" href="gallery.html"><i>06</i>Gallery</a><a data-p="fanzone" href="fanzone.html"><i>07</i>Fan Wall</a><a data-p="quiz" href="quiz.html"><i>08</i>Quiz</a></nav>
+<div class="foot">TITAN ESPORTS CLUB<br>x RED HAWKS<br><br>EST. ERA — 27.04.2026</div></aside>
+<div class="topbar"><img data-asset="logo" alt="TEC crest"><div><b>TECXRHK</b><span>HAWKS NEVER LAND</span></div></div>
+<main><div class="livebar" id="livebar"></div><section><div class="wrap"><div class="sec-head"><span class="no">05</span><h2>Poster Wall</h2><p>প্রত্যেক Hawk-এর নিজের poster frame।</p></div><div class="gal" id="gallery"></div></div></section>
+<footer><div class="wrap"><div class="big">WE BELIEVE<br>IN <span>DOMINATION.</span></div>
+<p style="margin:22px 0" class="bn">Titan Esports Club x Red Hawks — FFWS Bangladesh 2025 Champion, Global Finals Jakarta ও Esports World Cup Paris খেলা দল।</p>
+<p><a href="https://www.facebook.com/RedHawksOfficials" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/titan.esports.club" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@RedHawksOfficials" target="_blank" rel="noopener">YouTube</a> · <a href="https://liquipedia.net/freefire/Titan_Esports_Club" target="_blank" rel="noopener">Liquipedia</a></p>
+<p style="margin-top:18px;color:#b8ae9c;font-size:13px">Fan-made home of TECXRHK. Match/news verified source থেকে update করা হয়। Last updated: 20 Dec 2026</p></div></footer></main>
+<nav class="bottomnav"><a data-p="index" href="index.html">Home</a><a data-p="players" href="players.html">Squad</a><a data-p="matches" href="matches.html">Matches</a><a data-p="news" href="news.html">News</a><a data-p="achievements" href="achievements.html">Trophies</a></nav>
+<script src="assets.js"></script><script src="data.js"></script><script src="common.js"></script></body></html>

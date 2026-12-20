@@ -1,62 +1,14 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Achievements & Journey — TEC x RHK</title>
-<meta name="description" content="TEC x RHK verified achievements: FFWS BD 2025 Grand Final 5th, Road To Glory runner-up, Endgame Series champion, FFBPL S5 table topper.">
-<meta property="og:title" content="Achievements & Journey — TEC x RHK">
-<meta property="og:description" content="TEC x RHK verified achievements: FFWS BD 2025 Grand Final 5th, Road To Glory runner-up, Endgame Series champion, FFBPL S5 table topper.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#04120b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2300632a'/%3E%3Ccircle cx='50' cy='42' r='24' fill='%23f42a41'/%3E%3Ctext x='50' y='90' font-size='26' font-weight='900' fill='white' text-anchor='middle' font-family='Arial'%3ETOP1%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="common.css">
-</head>
-<body>
-<header><nav class="nav" aria-label="Main">
-<a class="brand" href="index.html"><img data-asset="logo" alt="TEC x RHK logo"><span>TECXRHK<small>FREE FIRE ESPORTS</small></span></a>
-<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
-<div class="links" id="links"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="achievements.html" class="active" aria-current="page">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></div></nav></header>
-<main>
-<section class="page-hero"><div class="wrap reveal in">
-<div class="sec-kicker">TROPHY ROAD</div><h1>Achievements &amp; Journey</h1><p class="lead">Verified tournament journey — কোনো বানানো title নয়, শুধু প্রমাণিত result।</p>
-</div></section>
-<section><div class="wrap reveal">
-<div class="sec-kicker">TEAM TIMELINE</div><h2>Journey Timeline</h2>
-<div class="tl" id="timeline"></div>
-</div></section>
-<section style="background:var(--bg2)"><div class="wrap reveal">
-<div class="sec-kicker">TOURNAMENT RECORD</div><h2>Tournaments Table</h2>
-<p class="lead">সাম্প্রতিক verified tournament entry — date, channel, type আর result এক নজরে।</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Date</th><th>Tournament</th><th>Channel</th><th>Type</th><th>Result</th></tr></thead>
-<tbody id="tourTable"></tbody></table></div>
-<p style="margin-top:26px"><a class="btn primary" href="matches.html">🔥 Daily Match Details দেখো</a></p>
-</div></section>
-
-</main>
-<footer>
-<img data-asset="logo" alt="TEC x RHK logo">
-<div style="font-family:Orbitron;font-weight:900;font-size:20px">TEC X RHK</div>
-<p>We Believe in Domination • Titan Esports Club x Red Hawks • Free Fire Esports • Bangladesh 🇧🇩</p>
-<nav class="footer-links" aria-label="Footer"><a href="index.html">Home</a><a href="players.html">Players</a><a href="matches.html">Matches</a><a href="news.html">News</a><a href="achievements.html">Achievements</a><a href="gallery.html">Gallery</a><a href="fanzone.html">Fan Zone</a></nav>
-<div class="social" id="footerSocial" aria-label="Official social channels"></div>
-<p style="margin-top:14px">© <span id="year"></span> TEC x RHK. Results verified from Liquipedia, official team site &amp; tournament records.</p>
-</footer>
-<button id="top" aria-label="Back to top">↑</button>
-<div class="toast" id="toast"></div>
-<script src="assets.js"></script>
-<script src="data.js"></script>
-<script src="common.js"></script>
-<script>
-const A=window.BT1_ASSETS,D=window.BT1_DATA;
-document.querySelectorAll("[data-asset]").forEach(el=>el.src=A[el.dataset.asset]||"");
-
-document.getElementById("timeline").innerHTML=D.timeline.map(t=>`<div class="tl-item"><time>${t[0]}</time><div><h3>${t[1]}</h3><p>${t[2]}</p></div></div>`).join("");
-document.getElementById("tourTable").innerHTML=D.daily.map(m=>`<tr><td>${m.date}</td><td><b>${m.title}</b></td><td>${m.channel}</td><td>${m.type}</td><td><b>${m.result}</b></td></tr>`).join("");
-
-</script>
-</body>
-</html>
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trophy Timeline — TECXRHK</title><meta name="description" content="TECXRHK — Titan Esports Club x Red Hawks official fan home. We Believe in Domination."><meta name="theme-color" content="#141210">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css"></head><body data-page="achievements">
+<aside class="rail"><div class="crest"><img data-asset="logo" alt="TEC crest"><b>TECXRHK</b><span>HAWKS NEVER LAND</span></div><nav><a data-p="index" href="index.html"><i>01</i>Home</a><a data-p="players" href="players.html"><i>02</i>Squad</a><a data-p="matches" href="matches.html"><i>03</i>Matches</a><a data-p="news" href="news.html"><i>04</i>News</a><a data-p="achievements" href="achievements.html"><i>05</i>Trophies</a><a data-p="gallery" href="gallery.html"><i>06</i>Gallery</a><a data-p="fanzone" href="fanzone.html"><i>07</i>Fan Wall</a><a data-p="quiz" href="quiz.html"><i>08</i>Quiz</a></nav>
+<div class="foot">TITAN ESPORTS CLUB<br>x RED HAWKS<br><br>EST. ERA — 27.04.2026</div></aside>
+<div class="topbar"><img data-asset="logo" alt="TEC crest"><div><b>TECXRHK</b><span>HAWKS NEVER LAND</span></div></div>
+<main><div class="livebar" id="livebar"></div><section><div class="wrap"><div class="sec-head"><span class="no">04</span><h2>Road To Glory</h2><p>2021 থেকে আজ — প্রতিটা মোড়, প্রতিটা trophy।</p></div><div class="tl" id="timeline"></div></div></section>
+<footer><div class="wrap"><div class="big">WE BELIEVE<br>IN <span>DOMINATION.</span></div>
+<p style="margin:22px 0" class="bn">Titan Esports Club x Red Hawks — FFWS Bangladesh 2025 Champion, Global Finals Jakarta ও Esports World Cup Paris খেলা দল।</p>
+<p><a href="https://www.facebook.com/RedHawksOfficials" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/titan.esports.club" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@RedHawksOfficials" target="_blank" rel="noopener">YouTube</a> · <a href="https://liquipedia.net/freefire/Titan_Esports_Club" target="_blank" rel="noopener">Liquipedia</a></p>
+<p style="margin-top:18px;color:#b8ae9c;font-size:13px">Fan-made home of TECXRHK. Match/news verified source থেকে update করা হয়। Last updated: 20 Dec 2026</p></div></footer></main>
+<nav class="bottomnav"><a data-p="index" href="index.html">Home</a><a data-p="players" href="players.html">Squad</a><a data-p="matches" href="matches.html">Matches</a><a data-p="news" href="news.html">News</a><a data-p="achievements" href="achievements.html">Trophies</a></nav>
+<script src="assets.js"></script><script src="data.js"></script><script src="common.js"></script></body></html>
