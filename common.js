@@ -1,7 +1,7 @@
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let lang=store.get('tec-lang')||'bn';
+let lang=store.get('tec-lang')||'en';
 let theme=store.get('tec-theme')||'dark';
 document.documentElement.dataset.theme=theme;
 const renderers=[];
@@ -9,7 +9,7 @@ function applyLang(){document.documentElement.lang=lang==='bn'?'bn':'en';
  $$('[data-bn]').forEach(e=>{const v=lang==='bn'?e.dataset.bn:e.dataset.en;if(v!=null)e.innerHTML=v;});
  const lb=$('#langBtn');if(lb)lb.textContent=lang==='bn'?'EN':'বাংলা';
  renderers.forEach(f=>{try{f(lang)}catch(e){}});}
-function applyTheme(){document.documentElement.dataset.theme=theme;const tb=$('#themeBtn');if(tb)tb.textContent=theme==='dark'?'☀️':'🌙';}
+function applyTheme(){document.documentElement.dataset.theme=theme;const tb=$('#themeBtn');if(tb)tb.textContent=theme==='dark'?'Light':'Dark';}
 function applyAssets(){const A=window.TEC_ASSETS||{};$$('[data-asset]').forEach(e=>{if(A[e.dataset.asset])e.src=A[e.dataset.asset];});}
 window.__tecAssets=function(){applyAssets();applyLang();};
 function countUp(c){if(c.dataset.done)return;c.dataset.done=1;const n=+c.dataset.count||0;let s=0;
@@ -30,12 +30,12 @@ function init(){if(inited)return;inited=true;
  if(dr)dr.addEventListener('click',e=>{if(e.target.id==='drawer')e.target.classList.remove('open')});
  applyTheme();applyLang();
  if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){revealEl(e.target);io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px 12% 0px'});
-  $$('.reveal').forEach(e=>io.observe(e));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){revealEl(e.target);io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px 12% 0px'});
+ $$('.reveal').forEach(e=>io.observe(e));
  }else{$$('.reveal').forEach(revealEl);}
  /* Backstop: nothing may stay hidden or at 0, whatever happens */
  setTimeout(()=>{$$('.reveal').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*1.2)revealEl(e);});
-  $$('[data-count]').forEach(c=>{if(!c.dataset.done&&c.getBoundingClientRect().top<innerHeight)c.textContent=c.dataset.count;});},1500);
+ $$('[data-count]').forEach(c=>{if(!c.dataset.done&&c.getBoundingClientRect().top<innerHeight)c.textContent=c.dataset.count;});},1500);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('load',()=>{init();applyAssets();});
